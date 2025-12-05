@@ -1,0 +1,47 @@
+RewriteEngine On
+
+RewriteRule ^$ app/Controllers/LandingController.php [L]
+
+RewriteRule ^home/?$ app/Controllers/LandingController.php [L]
+RewriteRule ^login/?$ app/Views/loginPage.php [L]
+RewriteRule ^signup/?$ app/Views/signUp.php [L]
+RewriteRule ^login_verification/?$ app/Views/login_verification.php [QSA,L]
+RewriteRule ^account_activation_verification/?$ app/Views/account_activation_verification.php [QSA,L]
+RewriteRule ^email_verification_reset/?$ app/Views/email_verification_reset.php [QSA,L]
+RewriteRule ^job/([0-9]+)/?$ app/Views/job_application.php?job_id=$1 [QSA,L]
+RewriteRule ^public/ajax/(.*)$ app/Controllers/AjaxController.php?endpoint=$1 [QSA,L]
+RewriteRule ^forgot_password/?$ app/Views/forgot_password.php [QSA,L]
+RewriteRule ^reset_password/?$ app/Views/reset_password.php [QSA,L]
+RewriteRule ^privacy/?$ app/Controllers/PrivacyController.php [L]
+RewriteRule ^logout/?$ public/logout.php [L]
+
+# Don't rewrite static assets
+RewriteRule \.(png|jpg|jpeg|gif|css|js|ico|woff|woff2|ttf|svg)$ - [L]
+
+# Admin routing (separate from client_open.php)
+RewriteRule ^admin/?$ public/admin_open.php [L]
+RewriteRule ^admin/(.*)$ public/admin_open.php?route=admin/$1 [QSA,L]
+
+# Client routing
+RewriteRule ^client/?$ public/client_open.php [L]
+RewriteRule ^client/(.*)$ public/client_open.php?route=client/$1 [QSA,L]
+RewriteRule ^clientjob/(.*)$ public/client_open.php?route=clientjob/$1 [QSA,L]
+
+# Student routing
+RewriteRule ^student/?$ public/student_open.php [L]
+RewriteRule ^student/(.*)$ public/student_open.php?route=student/$1 [QSA,L]
+
+# Don't rewrite if it's an actual file or directory
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Catch-all rule: route unmatched URLs to client_open.php
+RewriteRule ^(.*)$ public/client_open.php?route=$1 [QSA,L]
+
+<Files "database.php">
+    Order allow,deny
+    Deny from all
+</Files>
+
+AddType text/css .css
+AddType application/javascript .js
